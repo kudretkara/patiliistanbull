@@ -1,0 +1,2373 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patili İstanbul | İstanbul Esenyurt Üniversitesi Sosyal Sorumluluk Projesi</title>
+  <style>
+    /* =========================================================
+       1. TEMEL DEĞİŞKENLER VE SAYFA DÜZENİ (PC SUNUM ODAKLI)
+       ========================================================= */
+    :root {
+      --bg-cream: #faf8f5;
+      --bg-white: #ffffff;
+      --bg-alt: #f2eee8;
+      --text-dark: #1f1e1c;
+      --text-muted: #524e48;
+      --primary: #b34224; /* Sıcak Kiremit / Terakota */
+      --primary-dark: #8c3119;
+      --primary-light: #fdf1ed;
+      --secondary: #2d5e4e; /* İstanbul Boğazı / Adaçayı Yeşili */
+      --secondary-light: #ebf4f1;
+      --border-color: #dcd6cc;
+      --warning-bg: #fef7e6;
+      --warning-text: #9a5b00;
+      --shadow-sm: 0 2px 6px rgba(31, 30, 28, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-dark);
+      line-height: 1.65;
+      font-size: 16px;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* =========================================================
+       2. ÜST BİLGİ ŞERİDİ VE STICKY NAVBAR
+       ========================================================= */
+    .top-bar {
+      background-color: var(--secondary);
+      color: #ffffff;
+      font-size: 13.5px;
+      padding: 8px 0;
+    }
+
+    .top-bar .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    header {
+      background-color: var(--bg-white);
+      border-bottom: 2px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 16px;
+    }
+
+    .brand {
+      text-decoration: none;
+      color: var(--text-dark);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.3px;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-dark);
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 6px 8px;
+      border-radius: 4px;
+      transition: background-color 0.15s, color 0.15s;
+    }
+
+    .nav-links a:hover {
+      background-color: var(--bg-alt);
+      color: var(--primary);
+    }
+
+    .nav-links a.nav-cta {
+      background-color: var(--primary);
+      color: #ffffff;
+      padding: 8px 14px;
+    }
+
+    .nav-links a.nav-cta:hover {
+      background-color: var(--primary-dark);
+      color: #ffffff;
+    }
+
+    .mobile-toggle {
+      display: none;
+      background-color: var(--bg-alt);
+      border: 1px solid var(--border-color);
+      padding: 8px 14px;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* =========================================================
+       3. ORTAK BUTON VE BÖLÜM BİLEŞENLERİ
+       ========================================================= */
+    .btn {
+      display: inline-block;
+      padding: 11px 20px;
+      font-size: 14.5px;
+      font-weight: 600;
+      border-radius: 5px;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+      text-align: center;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background-color: var(--secondary);
+      color: #ffffff;
+    }
+
+    .btn-secondary:hover {
+      background-color: #21473b;
+    }
+
+    .btn-outline {
+      background-color: var(--bg-white);
+      color: var(--text-dark);
+      border-color: var(--border-color);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--bg-alt);
+      border-color: #b8b0a4;
+    }
+
+    .btn-sm {
+      padding: 7px 13px;
+      font-size: 13px;
+    }
+
+    .section {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .section-white {
+      background-color: var(--bg-white);
+    }
+
+    .section-header {
+      margin-bottom: 34px;
+    }
+
+    .section-kicker {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--secondary);
+      margin-bottom: 6px;
+    }
+
+    .section-header h2 {
+      font-size: 28px;
+      color: var(--text-dark);
+      margin-bottom: 10px;
+      line-height: 1.25;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 16px;
+      max-width: 840px;
+    }
+
+    /* =========================================================
+       4. HERO ALANI VE 4 GÖNÜLLÜ / 40 NOKTA İSTATİSTİK PANELİ
+       ========================================================= */
+    .hero {
+      padding: 58px 0;
+      background-color: var(--bg-cream);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1.05fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .uni-badge {
+      display: inline-block;
+      background-color: var(--primary-light);
+      color: var(--primary);
+      border: 1px solid #e6bfb4;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 4px;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: 34px;
+      line-height: 1.22;
+      color: var(--text-dark);
+      margin-bottom: 18px;
+      font-weight: 800;
+    }
+
+    .hero-desc {
+      font-size: 16.5px;
+      color: var(--text-muted);
+      margin-bottom: 26px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .stats-panel {
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stats-panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .stats-panel-header h2 {
+      font-size: 17px;
+      color: var(--text-dark);
+    }
+
+    .formula-note {
+      background-color: var(--secondary-light);
+      border: 1px solid #c3dcd3;
+      color: var(--secondary);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 12px;
+      border-radius: 4px;
+      margin-bottom: 14px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .stat-box {
+      background-color: var(--bg-cream);
+      border: 1px solid var(--border-color);
+      border-radius: 5px;
+      padding: 14px;
+    }
+
+    .stat-number {
+      display: block;
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.15;
+    }
+
+    .stat-label {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .live-feedback {
+      font-size: 13px;
+      color: var(--secondary);
+      font-weight: 600;
+      margin-top: 10px;
+      min-height: 20px;
+    }
+
+    /* =========================================================
+       5. İSTANBUL'UN KADİM SAKİNLERİ
+       ========================================================= */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      margin-bottom: 26px;
+    }
+
+    .card {
+      background-color: var(--bg-cream);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 24px;
+    }
+
+    .section .card {
+      background-color: var(--bg-white);
+    }
+
+    .section-white .card {
+      background-color: var(--bg-cream);
+    }
+
+    .card-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      background-color: var(--primary-light);
+      border: 1px solid #e6bfb4;
+      padding: 3px 9px;
+      border-radius: 3px;
+      margin-bottom: 12px;
+    }
+
+    .card h3 {
+      font-size: 18px;
+      color: var(--text-dark);
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      font-size: 14.5px;
+      color: var(--text-muted);
+    }
+
+    .callout-box {
+      background-color: var(--secondary-light);
+      border: 1px solid #c3dcd3;
+      border-left: 5px solid var(--secondary);
+      border-radius: 5px;
+      padding: 20px 24px;
+    }
+
+    .callout-box strong {
+      display: block;
+      font-size: 16px;
+      color: var(--secondary);
+      margin-bottom: 6px;
+    }
+
+    .callout-box p {
+      font-size: 14.5px;
+      color: var(--text-dark);
+    }
+
+    /* =========================================================
+       6. SOKAKTA YAŞAM VE ÖMÜR GERÇEĞİ (ETKİLEŞİMLİ KARŞILAŞTIRICI)
+       ========================================================= */
+    .life-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+
+    .progress-group {
+      margin-bottom: 18px;
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 24px;
+      background-color: #e6e0d6;
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .progress-fill-home {
+      width: 88%;
+      height: 100%;
+      background-color: var(--secondary);
+    }
+
+    .progress-fill-street {
+      width: 22%;
+      height: 100%;
+      background-color: var(--primary);
+    }
+
+    .comparator-box {
+      background-color: var(--bg-white);
+      border: 2px solid var(--border-color);
+      border-radius: 6px;
+      padding: 24px;
+    }
+
+    .comparator-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 14px 0 20px 0;
+    }
+
+    .comp-btn {
+      padding: 10px 18px;
+      background-color: var(--bg-cream);
+      border: 1px solid var(--border-color);
+      border-radius: 5px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-dark);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .comp-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .comp-btn.active {
+      background-color: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .comp-result-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .comp-metric {
+      background-color: var(--bg-cream);
+      border: 1px solid var(--border-color);
+      border-radius: 5px;
+      padding: 14px;
+    }
+
+    .comp-metric span {
+      display: block;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .comp-metric strong {
+      font-size: 15.5px;
+      color: var(--text-dark);
+    }
+
+    /* =========================================================
+       7. EKOSİSTEM DENGESİ: KEDİLER OLMASAYDI NE OLURDU?
+       ========================================================= */
+    .eco-banner {
+      background-color: var(--warning-bg);
+      border: 1px solid #edd49a;
+      border-left: 5px solid var(--warning-text);
+      border-radius: 5px;
+      padding: 18px 22px;
+      margin-top: 22px;
+    }
+
+    .eco-banner strong {
+      color: var(--warning-text);
+      display: block;
+      margin-bottom: 4px;
+      font-size: 15.5px;
+    }
+
+    /* =========================================================
+       8. SU KABI ATÖLYESİ VE 40 MAMA/SU NOKTASI DAĞITIM PLANI
+       ========================================================= */
+    .workshop-grid {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+
+    .material-list {
+      list-style: none;
+      font-size: 14.5px;
+    }
+
+    .material-list li {
+      padding: 9px 0;
+      border-bottom: 1px dashed var(--border-color);
+    }
+
+    .material-list li:last-child {
+      border-bottom: none;
+    }
+
+    .steps-2x2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .step-card {
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-color);
+      border-radius: 5px;
+      padding: 18px;
+    }
+
+    .step-card strong {
+      display: block;
+      color: var(--primary);
+      font-size: 15.5px;
+      margin-bottom: 6px;
+    }
+
+    .step-card p {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .table-wrap {
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14.5px;
+    }
+
+    th, td {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border-color);
+      text-align: left;
+    }
+
+    th {
+      background-color: var(--bg-alt);
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .badge-green {
+      display: inline-block;
+      background-color: var(--secondary-light);
+      color: var(--secondary);
+      padding: 3px 9px;
+      border-radius: 3px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    /* =========================================================
+       9. İSTANBUL BELEDİYE VE ÜCRETSİZ VETERİNER HİZMETLERİ
+       ========================================================= */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .filter-btn {
+      padding: 9px 16px;
+      background-color: var(--bg-cream);
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-dark);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--secondary);
+      color: var(--secondary);
+    }
+
+    .filter-btn.active {
+      background-color: var(--secondary);
+      color: #ffffff;
+      border-color: var(--secondary);
+    }
+
+    .vet-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+
+    .vet-card {
+      background-color: var(--bg-cream);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .vet-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .vet-card-top h3 {
+      font-size: 17.5px;
+      color: var(--text-dark);
+    }
+
+    .vet-district {
+      font-size: 12px;
+      font-weight: 700;
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-color);
+      padding: 3px 9px;
+      border-radius: 3px;
+      white-space: nowrap;
+    }
+
+    .vet-card p {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .vet-services-list {
+      font-size: 13.5px;
+      color: var(--text-dark);
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-color);
+      padding: 10px 12px;
+      border-radius: 4px;
+    }
+
+    .alo153-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .alo153-step {
+      background-color: var(--bg-white);
+      border: 1px solid #c3dcd3;
+      border-radius: 4px;
+      padding: 14px;
+    }
+
+    .alo153-step strong {
+      display: block;
+      color: var(--secondary);
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+
+    .alo153-step span {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* =========================================================
+       10. SORUMLU KEDİ SAHİPLENDİRME REHBERİ VE TEST
+       ========================================================= */
+    .adopt-steps {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+
+    .adopt-step-card {
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-color);
+      border-radius: 5px;
+      padding: 16px;
+    }
+
+    .adopt-step-card span {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--primary);
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .adopt-step-card h4 {
+      font-size: 15px;
+      margin-bottom: 6px;
+    }
+
+    .adopt-step-card p {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .quiz-box {
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 24px;
+    }
+
+    .quiz-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--border-color);
+      flex-wrap: wrap;
+    }
+
+    .quiz-question {
+      font-size: 14.5px;
+      font-weight: 600;
+      flex: 1;
+      min-width: 260px;
+    }
+
+    .quiz-options {
+      display: flex;
+      gap: 12px;
+    }
+
+    .quiz-options label {
+      background-color: var(--bg-cream);
+      border: 1px solid var(--border-color);
+      padding: 6px 14px;
+      border-radius: 4px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .quiz-result {
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 5px;
+      font-size: 14.5px;
+      display: none;
+    }
+
+    .quiz-result.pass {
+      display: block;
+      background-color: var(--secondary-light);
+      border: 1px solid #b6d6c9;
+      color: var(--secondary);
+    }
+
+    .quiz-result.warn {
+      display: block;
+      background-color: var(--warning-bg);
+      border: 1px solid #edd49a;
+      color: var(--warning-text);
+    }
+
+    /* =========================================================
+       11. 10 SORULUK BİLGİ MERKEZİ (S.S.S.)
+       ========================================================= */
+    .faq-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .faq-search {
+      padding: 10px 14px;
+      border: 1px solid var(--border-color);
+      border-radius: 5px;
+      font-size: 14.5px;
+      width: 340px;
+      max-width: 100%;
+      background-color: var(--bg-cream);
+    }
+
+    .faq-search:focus {
+      outline: none;
+      border-color: var(--primary);
+      background-color: var(--bg-white);
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .faq-item {
+      background-color: var(--bg-cream);
+      border: 1px solid var(--border-color);
+      border-radius: 5px;
+    }
+
+    .faq-trigger {
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      padding: 16px 20px;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--text-dark);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .faq-trigger:hover {
+      background-color: var(--bg-alt);
+    }
+
+    .faq-answer {
+      display: none;
+      padding: 14px 20px 18px 20px;
+      border-top: 1px solid var(--border-color);
+      font-size: 14.5px;
+      color: var(--text-muted);
+      background-color: var(--bg-white);
+    }
+
+    .faq-item.open .faq-answer {
+      display: block;
+    }
+
+    /* =========================================================
+       12. GÖNÜLLÜ DESTEK FORMU VE RESMİ KATILIM BELGESİ
+       ========================================================= */
+    .form-card {
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 28px;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .form-row-2 .form-group {
+      margin-bottom: 0;
+    }
+
+    .form-group label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      padding: 11px 14px;
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      font-size: 14.5px;
+      font-family: inherit;
+      background-color: var(--bg-cream);
+      color: var(--text-dark);
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      background-color: var(--bg-white);
+    }
+
+    .selected-point-alert {
+      display: none;
+      background-color: var(--primary-light);
+      border: 1px solid #e6bfb4;
+      color: var(--primary);
+      padding: 10px 14px;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .form-error {
+      display: none;
+      color: var(--primary);
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    /* Resmi Katılım Belgesi */
+    .certificate-box {
+      display: none;
+      background-color: var(--bg-white);
+      border: 3px double var(--secondary);
+      border-radius: 6px;
+      padding: 32px;
+      max-width: 720px;
+      margin: 0 auto;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .cert-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .cert-uni {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .cert-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text-dark);
+    }
+
+    .cert-code {
+      font-family: monospace;
+      font-size: 14px;
+      font-weight: 700;
+      background-color: var(--bg-cream);
+      border: 1px solid var(--border-color);
+      padding: 5px 10px;
+      border-radius: 4px;
+    }
+
+    .cert-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border-color);
+      font-size: 15px;
+    }
+
+    .cert-footer-note {
+      margin-top: 16px;
+      padding: 12px;
+      background-color: var(--bg-cream);
+      border-radius: 4px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .cert-actions {
+      margin-top: 20px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* =========================================================
+       13. ALT BİLGİ (FOOTER) VE YAZDIRMA AYARLARI
+       ========================================================= */
+    footer {
+      background-color: #211f1d;
+      color: #d9d4cc;
+      padding: 44px 0;
+      font-size: 14px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1.2fr;
+      gap: 32px;
+    }
+
+    footer h4 {
+      color: #ffffff;
+      font-size: 16px;
+      margin-bottom: 12px;
+    }
+
+    footer ul {
+      list-style: none;
+    }
+
+    footer ul li {
+      margin-bottom: 7px;
+    }
+
+    footer a {
+      color: #d9d4cc;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #certificateBox,
+      #certificateBox * {
+        visibility: visible;
+      }
+      #certificateBox {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        box-shadow: none;
+      }
+      .cert-actions {
+        display: none !important;
+      }
+    }
+
+    /* =========================================================
+       14. DUYARLI (RESPONSIVE) EKRAN UYUMU
+       ========================================================= */
+    @media (max-width: 1024px) {
+      .adopt-steps {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .comp-result-grid,
+      .alo153-steps {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 820px) {
+      .mobile-toggle {
+        display: block;
+      }
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        align-items: flex-start;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background-color: var(--bg-white);
+        border-bottom: 2px solid var(--border-color);
+        padding: 16px 24px;
+        gap: 8px;
+      }
+      .nav-links.open {
+        display: flex;
+      }
+      .hero-grid,
+      .grid-3,
+      .life-grid,
+      .workshop-grid,
+      .steps-2x2,
+      .vet-grid,
+      .form-row-2,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .adopt-steps,
+      .comp-result-grid,
+      .alo153-steps {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ÜST BİLGİ ŞERİDİ -->
+  <div class="top-bar">
+    <div class="container">
+      <span><strong>İstanbul Esenyurt Üniversitesi</strong> — Sosyal Sorumluluk Projesi (4 Gönüllü &bull; 40 Mama/Su Noktası Hedefi)</span>
+      <span>Yaralı veya Hasta Sokak Hayvanı İhbar Hattı: <strong>İBB Beyaz Masa Alo 153</strong> (7/24 Ücretsiz)</span>
+    </div>
+  </div>
+
+  <!-- STICKY NAVBAR -->
+  <header>
+    <div class="container nav-wrapper">
+      <a href="#" class="brand">
+        <span class="brand-title">Patili İstanbul</span>
+        <span class="brand-sub">İstanbul Esenyurt Üniversitesi Sosyal Sorumluluk Projesi</span>
+      </a>
+      <button type="button" class="mobile-toggle" id="mobileMenuBtn">Menü</button>
+      <ul class="nav-links" id="navMenu">
+        <li><a href="#istanbul-kediler">İstanbul &amp; Kediler</a></li>
+        <li><a href="#yasam-suresi">Yaşam Süresi</a></li>
+        <li><a href="#ekosistem-hasere">Ekosistem &amp; Haşere</a></li>
+        <li><a href="#su-kabi-noktalar">40 Nokta &amp; Su Kabı</a></li>
+        <li><a href="#belediye-hizmetleri">Belediye Hizmetleri</a></li>
+        <li><a href="#sahiplendirme">Sahiplendirme</a></li>
+        <li><a href="#on-soru">10 Soru</a></li>
+        <li><a href="#gonullu-formu" class="nav-cta">Gönüllü Ol</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- 1. HERO ALANI -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="uni-badge">İstanbul Esenyurt Üniversitesi — Sosyal Sorumluluk Projesi</span>
+        <h1>İstanbul'un Kadim Sakinleri İçin 4 Gönüllüyle 40 Mama ve El Yapımı Su Noktası</h1>
+        <p class="hero-desc">
+          Şehrimizin sokaklarını paylaştığımız kediler, artan betonlaşma ve mevsim koşulları nedeniyle temiz suya ve düzenli beslenmeye ulaşmakta zorlanıyor. <strong>İstanbul Esenyurt Üniversitesi</strong> öğrencilerinden oluşan <strong>4 kişilik proje ekibimizle</strong> her birimiz <strong>10 kediye</strong> ulaşarak toplam <strong>40 mama ve el yapımı su kabı noktası</strong> kurmayı ve belediyelerin ücretsiz veteriner hizmetlerini tanıtmayı hedefliyoruz.
+        </p>
+        <div class="hero-buttons">
+          <a href="#gonullu-formu" class="btn btn-primary">Gönüllü Destek Formu</a>
+          <a href="#su-kabi-noktalar" class="btn btn-outline">40 Nokta Dağıtım Planı</a>
+        </div>
+      </div>
+
+      <!-- 4 Gönüllü / 40 Mama & Su Noktası Hedef Paneli -->
+      <div class="stats-panel">
+        <div class="stats-panel-header">
+          <h2>Proje Ekibi ve Saha Hedefleri</h2>
+          <span class="badge-green">4 &times; 10 Modeli</span>
+        </div>
+        <div class="formula-note">
+          Saha Planı: 4 Aktif Gönüllü &times; Kişi Başı 10 Kedi = 40 Mama &amp; Su Noktası
+        </div>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span class="stat-number" id="statVolunteers">4</span>
+            <span class="stat-label">Aktif Gönüllü (Proje Ekibi)</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-number" id="statPerPerson">10</span>
+            <span class="stat-label">Kişi Başı Hedef Kedi</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-number" id="statTargetPoints">40</span>
+            <span class="stat-label">Toplam Mama &amp; Su Noktası</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-number" id="statWaterBowls">40</span>
+            <span class="stat-label">Yerleştirilen Su Kabı</span>
+          </div>
+        </div>
+        <button type="button" class="btn btn-secondary" style="width: 100%;" id="addBowlBtn">
+          +1 Su Kabı Katkısı Ekle
+        </button>
+        <div class="live-feedback" id="bowlFeedback"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. İSTANBUL'UN KADİM SAKİNLERİ -->
+  <section id="istanbul-kediler" class="section section-white">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Bölüm 1 — Tarihsel Miras ve Kent Kültürü</span>
+        <h2>İstanbul'un Kadim Sakinleri: Kediler Neden Bu Şehrin Sembolüdür?</h2>
+        <p>
+          İstanbul'da kediler yalnızca sokakta yaşayan hayvanlar değil; Bizans'tan Osmanlı'ya uzanan vakıf kültürünün, liman kenti tarihinin ve mahalle dayanışmasının ayrılmaz bir parçasıdır.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <span class="card-tag">Vakıf Geleneği</span>
+          <h3>Osmanlı'da "Mancacılık" Kültürü</h3>
+          <p>
+            Osmanlı döneminde sokak hayvanlarının beslenmesi kurumsal bir hayır geleneğiydi. Hayırseverler tarafından kurulan vakıf bütçeleriyle "mancacı" adı verilen görevliler istihdam edilir, her gün mahalle meydanlarında ve cami avlularında sokak kedilerine ciğer ve su dağıtılırdı.
+          </p>
+        </div>
+        <div class="card">
+          <span class="card-tag">Liman Kenti Tarihi</span>
+          <h3>Tahıl Ambarlarının ve Ahşap Evlerin Koruyucuları</h3>
+          <p>
+            Tarih boyunca önemli bir deniz ticareti merkezi olan İstanbul'da gemilerle gelen kemirgenlere karşı kediler en büyük doğal koruyucuydu. Ahşap konakları, kütüphaneleri ve erzak depolarını korudukları için halk arasında her zaman özel bir saygı görmüşlerdir.
+          </p>
+        </div>
+        <div class="card">
+          <span class="card-tag">Mahalle Dayanışması</span>
+          <h3>Esnaf ve Komşuların Ortak Emaneti</h3>
+          <p>
+            Esenyurt'tan Fatih'e, Kadıköy'den Üsküdar'a kadar İstanbul'un her sokağında dükkan önlerine konulan su kapları ve karton yuvalar, şehir insanının doğayla kurduğu merhamet bağını yaşatır. Sokak kedileri bir sahibe değil, tüm mahalleye aittir.
+          </p>
+        </div>
+      </div>
+
+      <div class="callout-box">
+        <strong>Tarihsel Kayıt: Seyyahların Gözünden İstanbul ve Kediler</strong>
+        <p>
+          17. ve 19. yüzyıllarda İstanbul'u ziyaret eden yabancı seyyahlar, şehir halkının sokak kedilerine gösterdiği şefkati hayranlıkla not düşmüş; bazı vakfiyelerde mahalle kedilerinin günlük yiyecek ve temiz su masraflarının karşılanması için özel gelir kalemleri ayrıldığını belgelediklerini yazmışlardır.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. SOKAKTA YAŞAM VE ÖMÜR GERÇEĞİ -->
+  <section id="yasam-suresi" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Bölüm 2 — Bilimsel Gerçekler ve Yaşam Koşulları</span>
+        <h2>Sokakta Yaşam ve Ömür Gerçeği</h2>
+        <p>
+          Güvenli bir ev ortamında yaşayan kediler 15 ila 18 yıl ömür sürerken, sokakta yaşam mücadelesi veren kedilerin ortalama ömrü yalnızca 2 ila 4 yıl ile sınırlı kalmaktadır.
+        </p>
+      </div>
+
+      <div class="life-grid">
+        <div class="card">
+          <h3>Ortalama Yaşam Süresi Farkı</h3>
+          <div class="progress-group">
+            <div class="progress-label">
+              <span>Ev Ortamında Yaşayan Kedi</span>
+              <span style="color: var(--secondary);">15 – 18 Yıl</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill-home"></div>
+            </div>
+          </div>
+          <div class="progress-group">
+            <div class="progress-label">
+              <span>Sokakta Yaşayan Kedi</span>
+              <span style="color: var(--primary);">2 – 4 Yıl</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill-street"></div>
+            </div>
+          </div>
+          <p style="font-size: 14px; color: var(--text-muted);">
+            * Sokakta doğan yavruların büyük bir bölümü temiz suya erişememe, yetersiz beslenme ve tedavisiz enfeksiyonlar nedeniyle henüz ilk yaşını dolduramadan hayatını kaybetmektedir.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Ömrü Kısaltan 3 Temel Tehlike</h3>
+          <ul class="material-list">
+            <li>
+              <strong>1. Susuzluk ve Böbrek Yetmezliği:</strong> Betonlaşma nedeniyle doğal su birikintileri yoktur. Yazın kuruyan, kışın donan sular kedilerde hızla idrar yolu tıkanıklığına ve böbrek yetmezliğine yol açar.
+            </li>
+            <li>
+              <strong>2. Beslenme Yetersizliği:</strong> Çöplerden bulunan tuzlu, baharatlı veya bozulmuş ev artıkları kedilerin sindirim sistemine ve karaciğerine kalıcı zarar verir.
+            </li>
+            <li>
+              <strong>3. Trafik ve Motor Bölmesi Riski:</strong> Yoğun araç trafiği ve soğuk havalarda ısınmak için araç motorlarına sığınma durumu her yıl binlerce kedinin yaralanmasına neden olur.
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Etkileşimli Yaşam Koşulları Karşılaştırıcısı -->
+      <div class="comparator-box">
+        <h3>Etkileşimli Yaşam Koşulları Karşılaştırıcısı</h3>
+        <p style="font-size: 14.5px; color: var(--text-muted);">
+          Aşağıdaki ortam seçeneklerine tıklayarak bir kedinin yaşam standartlarındaki değişimi inceleyin:
+        </p>
+        <div class="comparator-controls" id="envButtons">
+          <button type="button" class="comp-btn active" data-env="sokak">Sokak Ortamı</button>
+          <button type="button" class="comp-btn" data-env="gonullu">Düzenli Beslenen Mahalle Kedisi</button>
+          <button type="button" class="comp-btn" data-env="ev">Ev Ortamı</button>
+        </div>
+        <div class="comp-result-grid">
+          <div class="comp-metric">
+            <span>Ortalama Yaşam Süresi</span>
+            <strong id="compLifespan">2 – 4 Yıl</strong>
+          </div>
+          <div class="comp-metric">
+            <span>Temiz Suya Erişim</span>
+            <strong id="compWater">Çok Düşük (Kuraklık / Don Riski)</strong>
+          </div>
+          <div class="comp-metric">
+            <span>Beslenme ve Sağlık Durumu</span>
+            <strong id="compHealth">Düzensiz Beslenme, Yüksek Parazit</strong>
+          </div>
+          <div class="comp-metric">
+            <span>Böbrek ve Trafik Riski</span>
+            <strong id="compRisk">Kritik Düzeyde Yüksek</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. EKOSİSTEM DENGESİ: KEDİLER OLMASAYDI NE OLURDU? -->
+  <section id="ekosistem-hasere" class="section section-white">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Bölüm 3 — Halk Sağlığı ve Şehir Ekolojisi</span>
+        <h2>Ekosistem Dengesi: Kediler Olmasaydı Ne Olurdu?</h2>
+        <p>
+          Sokak kedilerini korumak yalnızca vicdani bir sorumluluk değil, aynı zamanda halk sağlığını ve şehir altyapısını koruyan bilimsel bir gerekliliktir. Kediler, kentsel ekosistemin doğal bekçileridir.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <span class="card-tag">Doğal Biyolojik Kontrol</span>
+          <h3>Kemirgen ve Haşerat Popülasyonunun Dengelenmesi</h3>
+          <p>
+            Fare ve sıçanlar yılda birkaç kez doğum yaparak çok hızlı çoğalabilen canlılardır. Kedilerin varlığı ve kokusu bile kemirgenlerin yerleşim alanlarına yaklaşmasını engeller. Kedilerin azaldığı bölgelerde fare popülasyonu kontrolsüz biçimde patlama gösterir.
+          </p>
+        </div>
+        <div class="card">
+          <span class="card-tag">Halk Sağlığı Kalkanı</span>
+          <h3>Salgın Hastalık Risklerinin Önlenmesi</h3>
+          <p>
+            Sıçan ve fareler; <strong>leptospiroz, hantavirüs, tifüs ve veba</strong> gibi insan sağlığını doğrudan tehdit eden onlarca zoonotik hastalığın taşıyıcısıdır. Sokak kedileri bu kemirgenleri doğal yollardan baskılayarak kimyasal zehir kullanımına gerek kalmadan halk sağlığını korur.
+          </p>
+        </div>
+        <div class="card">
+          <span class="card-tag">Altyapı Güvenliği</span>
+          <h3>Elektrik ve İletişim Kablolarının Korunması</h3>
+          <p>
+            Kemirgenlerin ön dişleri sürekli uzadığı için sert yüzeyleri kemirme ihtiyacı duyarlar. Kedilerin bulunmadığı mahallelerde sıçanlar binaların elektrik tesisatlarını, fiber internet kablolarını ve araç motor kablolarını kemirerek yangın ve altyapı arızalarına yol açar.
+          </p>
+        </div>
+      </div>
+
+      <div class="eco-banner">
+        <strong>Bilimsel Gerçek: Kimyasal İlaçlama Yerine Doğal Denge</strong>
+        <p style="font-size: 14.5px; color: var(--text-dark);">
+          Fare zehri gibi kimyasal mücadele yöntemleri toprağa, yeraltı sularına ve diğer canlılara zarar verirken; aşılanmış ve kısırlaştırılmış sağlıklı mahalle kedileri çevreye hiçbir toksik zarar vermeden 7/24 sürdürülebilir ekolojik denge sağlar.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. EL YAPIMI SU KABI ATÖLYESİ VE 40 MAMA/SU NOKTASI DAĞITIM PLANI -->
+  <section id="su-kabi-noktalar" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Bölüm 4 — Geri Dönüşüm ve 4 &times; 10 Saha Uygulaması</span>
+        <h2>El Yapımı Su Kabı Atölyesi ve 40 Mama/Su Noktası Dağıtım Planı</h2>
+        <p>
+          Hafif plastik kaplar rüzgarda devrilmekte veya temizlik sırasında çöp sanılarak atılmaktadır. 4 kişilik proje ekibimizin her bir üyesi kendi bölgesinde 10 kediye ulaşarak toplam 40 noktada el yapımı su kabı ve mama takibi gerçekleştirmektedir.
+        </p>
+      </div>
+
+      <div class="workshop-grid">
+        <div class="card">
+          <h3>Gerekli Malzemeler</h3>
+          <ul class="material-list">
+            <li><strong>1. Ana Gövde:</strong> 5 litrelik boş pet su şişesi veya geniş plastik kap</li>
+            <li><strong>2. Ağırlık Taşları:</strong> Yıkanmış 4–5 adet orta boy çakıl taşı</li>
+            <li><strong>3. Kesici Alet:</strong> Maket bıçağı veya keskin makas</li>
+            <li><strong>4. Kenar Koruma:</strong> Elektrik bandı (keskin kenarı yumuşatmak için)</li>
+            <li><strong>5. Etiket Kalemi:</strong> Suya dayanıklı keçeli kalem</li>
+          </ul>
+        </div>
+
+        <div class="steps-2x2">
+          <div class="step-card">
+            <strong>Adım 1: Geniş Ağızlı Kesim</strong>
+            <p>
+              5 litrelik pet şişeyi tabanından 8–10 cm yükseklikten yatay olarak kesin. Geniş ağız bırakmak, su içerken kedilerin bıyıklarının kenarlara sürtünüp rahatsız olmasını önler.
+            </p>
+          </div>
+          <div class="step-card">
+            <strong>Adım 2: Kenarların Bantlanması</strong>
+            <p>
+              Kesilen plastik kenarın kedilerin diline ve burnuna zarar vermemesi için ağız çevresini tamamen elektrik bandı ile kaplayın.
+            </p>
+          </div>
+          <div class="step-card">
+            <strong>Adım 3: Ağırlık Taşı Yerleştirme</strong>
+            <p>
+              Kabın rüzgarda uçmaması ve devrilmemesi için tabanına temiz çakıl taşları koyun. Taşlar aynı zamanda suya düşen arı ve böceklerin boğulmadan çıkmasına da yardımcı olur.
+            </p>
+          </div>
+          <div class="step-card">
+            <strong>Adım 4: Uyarı Yazısı ve Gölgelik Konum</strong>
+            <p>
+              Kabın dışına belirgin biçimde <em>"Su Kabıdır — Lütfen Çöpe Atmayınız"</em> yazın ve doğrudan güneş almayan, yaya trafiğinin yoğun olmadığı duvar dibi noktalara yerleştirin.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Gönüllü - 40 Mama/Su Noktası Dağıtım Planı Tablosu -->
+      <h3 style="font-size: 20px; margin-bottom: 8px;">4 Gönüllü — 40 Mama ve Su Noktası Dağıtım Planı</h3>
+      <p style="font-size: 14.5px; color: var(--text-muted); margin-bottom: 16px;">
+        Destek olmak istediğiniz saha bölgesini seçerek aşağıdaki gönüllü destek formuna otomatik aktarabilirsiniz:
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Saha Bölgesi</th>
+              <th>Sorumlu Ekip Planı</th>
+              <th>Nokta ve Kedi Hedefi</th>
+              <th>Kontrol Günü</th>
+              <th>İşlem</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Esenyurt Kampüs Çevresi</strong></td>
+              <td>1. Gönüllü (İstanbul Esenyurt Üniversitesi Çevresi)</td>
+              <td><span class="badge-green">10 Mama &amp; Su Noktası (10 Kedi)</span></td>
+              <td>Pazartesi &amp; Perşembe</td>
+              <td><button type="button" class="btn btn-outline btn-sm select-point-btn" data-point="Esenyurt Kampüs Çevresi">Bu Noktayı Seç</button></td>
+            </tr>
+            <tr>
+              <td><strong>Bağcılar Meydan &amp; Parklar</strong></td>
+              <td>2. Gönüllü (Bağcılar Meydan ve Kirazlı Çevresi)</td>
+              <td><span class="badge-green">10 Mama &amp; Su Noktası (10 Kedi)</span></td>
+              <td>Salı &amp; Cuma</td>
+              <td><button type="button" class="btn btn-outline btn-sm select-point-btn" data-point="Bağcılar Meydan & Parklar">Bu Noktayı Seç</button></td>
+            </tr>
+            <tr>
+              <td><strong>Fatih Camii &amp; Saraçhane Çevresi</strong></td>
+              <td>3. Gönüllü (Fatih Dış Avlu ve Park Kuytuları)</td>
+              <td><span class="badge-green">10 Mama &amp; Su Noktası (10 Kedi)</span></td>
+              <td>Çarşamba &amp; Cumartesi</td>
+              <td><button type="button" class="btn btn-outline btn-sm select-point-btn" data-point="Fatih Camii & Saraçhane Çevresi">Bu Noktayı Seç</button></td>
+            </tr>
+            <tr>
+              <td><strong>Kadıköy / Bakırköy Sahil Hattı</strong></td>
+              <td>4. Gönüllü (Moda Sahili ve Özgürlük Meydanı)</td>
+              <td><span class="badge-green">10 Mama &amp; Su Noktası (10 Kedi)</span></td>
+              <td>Çarşamba &amp; Pazar</td>
+              <td><button type="button" class="btn btn-outline btn-sm select-point-btn" data-point="Kadıköy / Bakırköy Sahil Hattı">Bu Noktayı Seç</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. İSTANBUL BELEDİYE VE ÜCRETSİZ VETERİNER HİZMETLERİ REHBERİ -->
+  <section id="belediye-hizmetleri" class="section section-white">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Bölüm 5 — Resmi Kurumlar ve Ücretsiz Sağlık Desteği</span>
+        <h2>İstanbul Belediye ve Ücretsiz Veteriner Hizmetleri Rehberi</h2>
+        <p>
+          Sokakta hasta, yaralı veya kısırlaştırılması gereken bir kedi gördüğünüzde İstanbul Büyükşehir Belediyesi ve ilçe belediyelerinin ücretsiz veteriner kliniklerinden ve mobil ekiplerinden destek alabilirsiniz.
+        </p>
+      </div>
+
+      <!-- Filtre Butonları -->
+      <div class="filter-bar" id="vetFilterBar">
+        <button type="button" class="filter-btn active" data-filter="all">Tümü (6 Kurum)</button>
+        <button type="button" class="filter-btn" data-filter="ibb">İBB Merkezleri</button>
+        <button type="button" class="filter-btn" data-filter="vetbus">Gezici Vetbüs</button>
+        <button type="button" class="filter-btn" data-filter="ilce">İlçe Belediyeleri</button>
+      </div>
+
+      <!-- Kurum Kartları -->
+      <div class="vet-grid" id="vetCardsContainer">
+        <!-- 1. İBB Fatih Hayvan Hastanesi -->
+        <div class="vet-card" data-category="ibb">
+          <div>
+            <div class="vet-card-top">
+              <h3>İBB Fatih Hayvan Hastanesi</h3>
+              <span class="vet-district">Fatih / İBB</span>
+            </div>
+            <p>
+              İstanbul Büyükşehir Belediyesi bünyesinde Fatih'te hizmet veren tam donanımlı hayvan hastanesi; sokak hayvanlarının acil müdahale, cerrahi operasyon, röntgen, ultrason ve yatarak tedavi ihtiyaçlarını ücretsiz olarak karşılamaktadır.
+            </p>
+          </div>
+          <div class="vet-services-list">
+            <strong>Sunulan Hizmetler:</strong> Acil müdahale, kırık/travma cerrahisi, laboratuvar tahlilleri, röntgen ve yoğun bakım.
+          </div>
+        </div>
+
+        <!-- 2. İBB Vetbüs Gezici Veteriner Klinikleri -->
+        <div class="vet-card" data-category="vetbus">
+          <div>
+            <div class="vet-card-top">
+              <h3>İBB Vetbüs Gezici Veteriner Klinikleri</h3>
+              <span class="vet-district">Tüm İlçeler / Mobil</span>
+            </div>
+            <p>
+              Sabit kliniklere erişimi zor olan mahalle ve meydanlara giden tam donanımlı mobil veteriner otobüsleridir. Belirlenen haftalık takvim doğrultusunda ilçe meydanlarında yerinde muayene ve koruyucu sağlık hizmeti sunar.
+            </p>
+          </div>
+          <div class="vet-services-list">
+            <strong>Sunulan Hizmetler:</strong> Genel muayene, iç-dış parazit uygulaması, kuduz aşısı, yara pansumanı ve kısırlaştırma ön kontrolü.
+          </div>
+        </div>
+
+        <!-- 3. Bağcılar Belediyesi Hayvan Geçici Bakımevi ve Rehabilitasyon Merkezi -->
+        <div class="vet-card" data-category="ilce">
+          <div>
+            <div class="vet-card-top">
+              <h3>Bağcılar Belediyesi Hayvan Geçici Bakımevi ve Rehabilitasyon Merkezi</h3>
+              <span class="vet-district">Bağcılar</span>
+            </div>
+            <p>
+              Bağcılar ilçe sınırları içindeki sahipsiz sokak hayvanlarının tedavi, rehabilitasyon ve kısırlaştırma işlemlerinin yürütüldüğü modern merkezdir. Ameliyat sonrası iyileşme süreci tamamlanan kediler alındıkları ortama güvenle geri bırakılır.
+            </p>
+          </div>
+          <div class="vet-services-list">
+            <strong>Sunulan Hizmetler:</strong> Kısırlaştırma, aşılama, mikroçip kayıt, cerrahi tedavi ve iyileşme dönemi bakımı.
+          </div>
+        </div>
+
+        <!-- 4. İBB Kısırkaya, Tepeören ve Cebeci Hayvan Bakımevleri -->
+        <div class="vet-card" data-category="ibb">
+          <div>
+            <div class="vet-card-top">
+              <h3>İBB Kısırkaya, Tepeören ve Cebeci Bakımevleri</h3>
+              <span class="vet-district">Avrupa &amp; Anadolu Yakası</span>
+            </div>
+            <p>
+              İBB Veteriner Hizmetleri Müdürlüğü'ne bağlı büyük ölçekli bakım ve rehabilitasyon kompleksleridir. Sarıyer (Kısırkaya), Tuzla (Tepeören) ve Sultangazi (Cebeci) merkezlerinde binlerce sokak hayvanına kısırlaştırma, tedavi ve sahiplendirme desteği sağlanır.
+            </p>
+          </div>
+          <div class="vet-services-list">
+            <strong>Sunulan Hizmetler:</strong> Kapsamlı rehabilitasyon, kısırlaştırma üniteleri, kuduz müşahede ve yuvalandırma.
+          </div>
+        </div>
+
+        <!-- 5. Esenyurt Belediyesi Veteriner İşleri Müdürlüğü -->
+        <div class="vet-card" data-category="ilce">
+          <div>
+            <div class="vet-card-top">
+              <h3>Esenyurt Belediyesi Veteriner İşleri Müdürlüğü</h3>
+              <span class="vet-district">Esenyurt</span>
+            </div>
+            <p>
+              Üniversitemizin bulunduğu Esenyurt bölgesindeki yaralı, hasta veya trafik kazası geçirmiş sokak kedilerine müdahale eden resmi birimdir. İlçe sakinlerinin ihbarları doğrultusunda ambulans ekipleriyle sahadan hayvanları alarak tedavi altına alır.
+            </p>
+          </div>
+          <div class="vet-services-list">
+            <strong>Sunulan Hizmetler:</strong> Bölge içi acil hayvan ambulansı, kısırlaştırma randevusu, kuduz aşısı ve ilk müdahale.
+          </div>
+        </div>
+
+        <!-- 6. Kadıköy & Üsküdar Belediyesi Veteriner Hizmetleri -->
+        <div class="vet-card" data-category="ilce">
+          <div>
+            <div class="vet-card-top">
+              <h3>Kadıköy &amp; Üsküdar Belediyesi Veteriner Hizmetleri</h3>
+              <span class="vet-district">Kadıköy &amp; Üsküdar</span>
+            </div>
+            <p>
+              Anadolu Yakası'nda yoğun kedi popülasyonuna sahip Kadıköy ve Üsküdar belediyelerinin geçici bakımevi ve poliklinikleri; sokak kedilerinin düzenli kısırlaştırılması, parazit kontrolü ve acil tedavi süreçlerini ücretsiz yürütmektedir.
+            </p>
+          </div>
+          <div class="vet-services-list">
+            <strong>Sunulan Hizmetler:</strong> Poliklinik muayenesi, kısırlaştırma, kulak küpesi/çentik kaydı ve acil tedavi.
+          </div>
+        </div>
+      </div>
+
+      <!-- Kurum Karşılaştırma Tablosu -->
+      <div class="table-wrap" style="margin-bottom: 24px;">
+        <table>
+          <thead>
+            <tr>
+              <th>Kurum Adı</th>
+              <th>Konum / Kapsam</th>
+              <th>Başlıca Hizmetler</th>
+              <th>Başvuru Yöntemi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>İBB Fatih Hayvan Hastanesi</strong></td>
+              <td>Fatih (Avrupa Yakası)</td>
+              <td>Acil Cerrahi, Röntgen, Yoğun Bakım, Yatarak Tedavi</td>
+              <td>Alo 153 / Doğrudan Acil Başvuru</td>
+            </tr>
+            <tr>
+              <td><strong>İBB Vetbüs Mobil Klinikler</strong></td>
+              <td>İstanbul Geneli İlçe Meydanları</td>
+              <td>Muayene, Kuduz Aşısı, İç-Dış Parazit, Pansuman</td>
+              <td>İBB Haftalık Vetbüs Takvimi</td>
+            </tr>
+            <tr>
+              <td><strong>Bağcılar Belediyesi Bakımevi</strong></td>
+              <td>Bağcılar</td>
+              <td>Kısırlaştırma, Rehabilitasyon, Cerrahi Tedavi</td>
+              <td>Bağcılar Belediyesi Çağrı Merkezi</td>
+            </tr>
+            <tr>
+              <td><strong>İBB Kısırkaya / Tepeören / Cebeci</strong></td>
+              <td>Sarıyer, Tuzla, Sultangazi</td>
+              <td>Kapsamlı Tedavi, Kısırlaştırma, Sahiplendirme</td>
+              <td>Alo 153 Çözüm Merkezi</td>
+            </tr>
+            <tr>
+              <td><strong>Esenyurt Belediyesi Veteriner İşleri</strong></td>
+              <td>Esenyurt</td>
+              <td>Acil Hayvan Ambulansı, Kısırlaştırma, Aşılama</td>
+              <td>Esenyurt Belediyesi Çözüm Merkezi</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Alo 153 Başvuru Süreci -->
+      <div class="callout-box">
+        <strong>İBB Beyaz Masa (Alo 153) Üzerinden Ücretsiz Veteriner Ambulansı Nasıl Çağrılır?</strong>
+        <div class="alo153-steps">
+          <div class="alo153-step">
+            <strong>1. Konum Tespiti</strong>
+            <span>Yaralı veya hasta kedinin bulunduğu açık adresi, mahalle ve yakın nokta bilgisini belirleyin.</span>
+          </div>
+          <div class="alo153-step">
+            <strong>2. Alo 153 Arama</strong>
+            <span>Telefonunuzdan <strong>153</strong>'ü tuşlayın (veya İstanbul Senin uygulaması üzerinden talep açın).</span>
+          </div>
+          <div class="alo153-step">
+            <strong>3. Durum Bildirimi</strong>
+            <span>Kedinin durumunu (trafik kazası, kırık, ağır enfeksiyon vb.) ve iletişim numaranızı paylaşın.</span>
+          </div>
+          <div class="alo153-step">
+            <strong>4. Takip Numarası</strong>
+            <span>Size verilen başvuru takip numarası ile kedinin hangi merkeze götürüldüğünü sorgulayabilirsiniz.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. SORUMLU KEDİ SAHİPLENDİRME REHBERİ -->
+  <section id="sahiplendirme" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Bölüm 6 — Ömürlük Yuva Sorumluluğu</span>
+        <h2>Sorumlu Kedi Sahiplendirme Rehberi</h2>
+        <p>
+          Sokaktan bir kediyi sahiplenmek ona 15–18 yıllık güvenli bir yaşam armağan etmektir. Sahiplenme kararını sağlıklı yürütebilmek için aşağıdaki 5 temel adımı takip etmelisiniz.
+        </p>
+      </div>
+
+      <div class="adopt-steps">
+        <div class="adopt-step-card">
+          <span>ADIM 1</span>
+          <h4>İlk Veteriner Muayenesi</h4>
+          <p>Eve almadan önce genel sağlık kontrolü, mantar taraması ve iç-dış parazit uygulamaları yaptırılmalıdır.</p>
+        </div>
+        <div class="adopt-step-card">
+          <span>ADIM 2</span>
+          <h4>Adaptasyon ve Karantina</h4>
+          <p>Yeni ortamına alışması ve olası enfeksiyon takibi için ilk 10 gün ayrı, sakin bir odada tutulmalıdır.</p>
+        </div>
+        <div class="adopt-step-card">
+          <span>ADIM 3</span>
+          <h4>İç-Dış Parazit &amp; Aşı</h4>
+          <p>Parazit temizliği sonrasında karma, lösemi ve kuduz aşı takvimi veteriner hekimle planlanmalıdır.</p>
+        </div>
+        <div class="adopt-step-card">
+          <span>ADIM 4</span>
+          <h4>Kısırlaştırma</h4>
+          <p>Hem kedinin sağlığı ve uzun ömrü hem de davranış uyumu için uygun ayda kısırlaştırma yapılmalıdır.</p>
+        </div>
+        <div class="adopt-step-card">
+          <span>ADIM 5</span>
+          <h4>Pencere &amp; Balkon Filesi</h4>
+          <p>Yüksekten düşme kazalarını önlemek amacıyla açılan tüm pencere ve balkonlara kedi filesi takılmalıdır.</p>
+        </div>
+      </div>
+
+      <!-- 5 Soruluk Sahiplenmeye Hazır mıyım? Testi -->
+      <div class="quiz-box">
+        <h3 style="font-size: 19px; margin-bottom: 6px;">Sahiplenmeye Hazır mıyım? (5 Soruluk Uygunluk Testi)</h3>
+        <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 14px;">
+          Kedi sahiplenmeden önce yaşam koşullarınızın uygunluğunu aşağıdaki 5 soruyla test edin:
+        </p>
+        <div class="quiz-row">
+          <span class="quiz-question">1. Evde birlikte yaşadığınız tüm aile bireyleri veya ev arkadaşlarınız kedi sahiplenmeyi onaylıyor mu?</span>
+          <div class="quiz-options">
+            <label><input type="radio" name="q1" value="yes"> Evet</label>
+            <label><input type="radio" name="q1" value="no"> Hayır</label>
+          </div>
+        </div>
+        <div class="quiz-row">
+          <span class="quiz-question">2. Düzenli kuru mama, kedi kumu ve yıllık aşı/veteriner giderleri için bütçe ayırabilir misiniz?</span>
+          <div class="quiz-options">
+            <label><input type="radio" name="q2" value="yes"> Evet</label>
+            <label><input type="radio" name="q2" value="no"> Hayır</label>
+          </div>
+        </div>
+        <div class="quiz-row">
+          <span class="quiz-question">3. Evinizin pencerelerine ve balkonuna kedi güvenliği için koruyucu file taktırmaya imkanınız var mı?</span>
+          <div class="quiz-options">
+            <label><input type="radio" name="q3" value="yes"> Evet</label>
+            <label><input type="radio" name="q3" value="no"> Hayır</label>
+          </div>
+        </div>
+        <div class="quiz-row">
+          <span class="quiz-question">4. Mezuniyet, taşınma veya tatil dönemlerinde kedinizi sokağa bırakmadan bakımını sağlayabilir misiniz?</span>
+          <div class="quiz-options">
+            <label><input type="radio" name="q4" value="yes"> Evet</label>
+            <label><input type="radio" name="q4" value="no"> Hayır</label>
+          </div>
+        </div>
+        <div class="quiz-row" style="border-bottom: none;">
+          <span class="quiz-question">5. Ev halkında kedi tüyüne karşı ciddi alerji veya astım rahatsızlığı bulunuyor mu?</span>
+          <div class="quiz-options">
+            <label><input type="radio" name="q5" value="yes"> Evet, var</label>
+            <label><input type="radio" name="q5" value="no"> Hayır, yok</label>
+          </div>
+        </div>
+
+        <div style="margin-top: 16px; display: flex; gap: 12px; flex-wrap: wrap;">
+          <button type="button" class="btn btn-primary" id="evalQuizBtn">Testi Değerlendir</button>
+          <button type="button" class="btn btn-outline" id="resetQuizBtn">Seçimleri Temizle</button>
+        </div>
+        <div class="quiz-result" id="quizResultBox"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. 10 SORULUK BİLGİ MERKEZİ (S.S.S.) -->
+  <section id="on-soru" class="section section-white">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Bölüm 7 — Doğru Bilinen Yanlışlar ve Pratik Rehber</span>
+        <h2>10 Soruluk Bilgi Merkezi (Sıkça Sorulan Sorular)</h2>
+        <p>
+          Sokak kedilerinin beslenmesi, sağlığı, belediye hizmetleri ve yasal hakları hakkında en çok merak edilen 10 sorunun bilimsel ve pratik yanıtları.
+        </p>
+      </div>
+
+      <div class="faq-controls">
+        <input type="text" class="faq-search" id="faqSearchInput" placeholder="Sorularda ara (örn: süt, vetbüs, yasa, kış)...">
+        <div class="filter-bar" style="margin-bottom: 0;" id="faqCatButtons">
+          <button type="button" class="filter-btn active" data-faqcat="all">Tümü (10)</button>
+          <button type="button" class="filter-btn" data-faqcat="beslenme">Beslenme &amp; Su</button>
+          <button type="button" class="filter-btn" data-faqcat="saglik">Sağlık &amp; Belediye</button>
+          <button type="button" class="filter-btn" data-faqcat="hukuk">Hukuk &amp; Güvenlik</button>
+        </div>
+      </div>
+
+      <div class="faq-list" id="faqListContainer"></div>
+    </div>
+  </section>
+
+  <!-- 9. GÖNÜLLÜ DESTEK FORMU VE KATILIM BELGESİ OLUŞTURUCU -->
+  <section id="gonullu-formu" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Bölüm 8 — Harekete Geçin</span>
+        <h2>Gönüllü Destek Formu ve Katılım Belgesi Oluşturucu</h2>
+        <p>
+          İstanbul Esenyurt Üniversitesi 4 Gönüllü / 40 Mama ve Su Noktası projemize katılarak saha çalışmalarımıza destek verebilir; adınıza düzenlenen katılım belgesini hemen oluşturabilirsiniz.
+        </p>
+      </div>
+
+      <!-- Form Kartı -->
+      <div class="form-card" id="volunteerFormCard">
+        <div class="selected-point-alert" id="selectedPointBanner"></div>
+        <form id="volunteerForm">
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="fullName">Adınız ve Soyadınız *</label>
+              <input type="text" id="fullName" placeholder="Örn: Ahmet Yılmaz" required>
+            </div>
+            <div class="form-group">
+              <label for="department">Fakülte / Bölüm *</label>
+              <input type="text" id="department" placeholder="Örn: Sağlık Bilimleri Fakültesi / Hemşirelik" required>
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="contributionType">Destek Türü *</label>
+              <select id="contributionType" required>
+                <option value="Mama Desteği">Mama Desteği</option>
+                <option value="El Yapımı Su Kabı">El Yapımı Su Kabı</option>
+                <option value="Saha Dağıtımı">Saha Dağıtımı</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="distributionPoint">Seçilen Bölge *</label>
+              <select id="distributionPoint" required>
+                <option value="Esenyurt Kampüs Çevresi">Esenyurt Kampüs Çevresi</option>
+                <option value="Bağcılar Meydan & Parklar">Bağcılar Meydan &amp; Parklar</option>
+                <option value="Fatih Camii & Saraçhane Çevresi">Fatih Camii &amp; Saraçhane Çevresi</option>
+                <option value="Kadıköy / Bakırköy Sahil Hattı">Kadıköy / Bakırköy Sahil Hattı</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="extraNote">Eklemek İstediğiniz Not (İsteğe Bağlı)</label>
+            <textarea id="extraNote" rows="2" placeholder="Haftalık uygun olduğunuz günleri veya eklemek istediğiniz notu yazabilirsiniz..."></textarea>
+          </div>
+
+          <div class="form-error" id="formErrorText">Lütfen Ad-Soyad ve Fakülte/Bölüm alanlarını eksiksiz doldurunuz.</div>
+
+          <button type="submit" class="btn btn-primary">Kaydı Tamamla ve Katılım Belgesi Oluştur</button>
+        </form>
+      </div>
+
+      <!-- Oluşturulan Resmi Görünümlü Katılım Belgesi -->
+      <div class="certificate-box" id="certificateBox">
+        <div class="cert-header">
+          <div>
+            <div class="cert-uni">İstanbul Esenyurt Üniversitesi — Patili İstanbul Projesi</div>
+            <div class="cert-title">Gönüllü Katılım Belgesi</div>
+          </div>
+          <span class="cert-code" id="certSerial">#IEU-PI-2026-005</span>
+        </div>
+
+        <div class="cert-row">
+          <span>Gönüllü Adı Soyadı:</span>
+          <strong id="certName">-</strong>
+        </div>
+        <div class="cert-row">
+          <span>Fakülte / Bölüm:</span>
+          <strong id="certDept">-</strong>
+        </div>
+        <div class="cert-row">
+          <span>Üstlenilen Destek Türü:</span>
+          <strong id="certType" style="color: var(--primary);">-</strong>
+        </div>
+        <div class="cert-row">
+          <span>Seçilen Saha Bölgesi:</span>
+          <strong id="certPoint">-</strong>
+        </div>
+        <div class="cert-row" style="border-bottom: none;">
+          <span>Düzenlenme Tarihi:</span>
+          <strong id="certDate">-</strong>
+        </div>
+
+        <div class="cert-footer-note">
+          Bu belge, <strong>İstanbul Esenyurt Üniversitesi</strong> öğrencileri tarafından yürütülen <em>Patili İstanbul — Sokak Kedileri Mama, El Yapımı Su Kabı ve Farkındalık Projesi</em> kapsamında 4 Gönüllü / 40 Mama ve Su Noktası saha hedefine katkı beyanı olarak oluşturulmuştur.
+        </div>
+
+        <div class="cert-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="printCertBtn">Belgeyi Yazdır / PDF Kaydet</button>
+          <a href="#" id="sendEmailBtn" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm" style="display: inline-flex; align-items: center; gap: 6px;">
+            <span>✉️</span> Gmail ile Yetkiliye Gönder
+          </a>
+          <button type="button" class="btn btn-outline btn-sm" id="newFormBtn">Yeni Katılım Kaydı Oluştur</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. ALT BİLGİ (FOOTER) -->
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <h4>İstanbul Esenyurt Üniversitesi — Sosyal Sorumluluk Projesi</h4>
+        <p>
+          Patili İstanbul; 4 üniversiteli gönüllünün kişi başı 10 kediye ulaşarak toplam 40 mama ve el yapımı su kabı noktası oluşturmayı, sokak kedilerinin yaşam süresini uzatmayı ve belediye veteriner hizmetlerini tanıtmayı amaçlayan toplumsal duyarlılık projesidir.
+        </p>
+      </div>
+      <div>
+        <h4>Proje Bölümleri</h4>
+        <ul>
+          <li><a href="#istanbul-kediler">İstanbul &amp; Kediler</a></li>
+          <li><a href="#yasam-suresi">Yaşam Süresi Gerçeği</a></li>
+          <li><a href="#ekosistem-hasere">Ekosistem &amp; Haşere Kontrolü</a></li>
+          <li><a href="#su-kabi-noktalar">40 Nokta &amp; Su Kabı Atölyesi</a></li>
+          <li><a href="#belediye-hizmetleri">Belediye Veteriner Hizmetleri</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Acil Durum ve Resmi İhbar Hatları</h4>
+        <p>
+          İstanbul genelinde trafik kazası geçirmiş, hasta veya yaralı bir sokak hayvanı gördüğünüzde 7/24 ücretsiz hizmet veren <strong>İBB Beyaz Masa Alo 153</strong> hattını arayarak mobil veteriner ambulansı talep edebilirsiniz.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SAF VANILLA JAVASCRIPT -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      
+      // 1. MOBİL MENÜ AÇ/KAPA
+      const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+      const navMenu = document.getElementById("navMenu");
+
+      if (mobileMenuBtn && navMenu) {
+        mobileMenuBtn.addEventListener("click", function () {
+          navMenu.classList.toggle("open");
+        });
+
+        navMenu.querySelectorAll("a").forEach(function (link) {
+          link.addEventListener("click", function () {
+            navMenu.classList.remove("open");
+          });
+        });
+      }
+
+      // 2. CANLI SU KABI KATKI SAYACI (4 GÖNÜLLÜ / 40 MAMA & SU NOKTASI HEDEFİ)
+      let volunteers = 4;
+      const perPersonCats = 10;
+      let targetPoints = 40;
+      let waterBowls = 40;
+
+      const statVolunteers = document.getElementById("statVolunteers");
+      const statPerPerson = document.getElementById("statPerPerson");
+      const statTargetPoints = document.getElementById("statTargetPoints");
+      const statWaterBowls = document.getElementById("statWaterBowls");
+      const addBowlBtn = document.getElementById("addBowlBtn");
+      const bowlFeedback = document.getElementById("bowlFeedback");
+
+      function updateStatsDisplay() {
+        statVolunteers.textContent = volunteers;
+        statPerPerson.textContent = perPersonCats;
+        statTargetPoints.textContent = targetPoints;
+        statWaterBowls.textContent = waterBowls;
+      }
+
+      if (addBowlBtn) {
+        addBowlBtn.addEventListener("click", function () {
+          waterBowls += 1;
+          targetPoints += 1;
+          updateStatsDisplay();
+          bowlFeedback.textContent = "Katkınız eklendi! Toplam su kabı ve aktif nokta sayısı " + waterBowls + " oldu.";
+        });
+      }
+
+      // 3. YAŞAM KOŞULLARI KARŞILAŞTIRICISI
+      const envData = {
+        sokak: {
+          lifespan: "2 – 4 Yıl",
+          water: "Çok Düşük (Kuraklık / Don Riski)",
+          health: "Düzensiz Beslenme, Yüksek Parazit",
+          risk: "Kritik Düzeyde Yüksek"
+        },
+        gonullu: {
+          lifespan: "6 – 9 Yıl",
+          water: "Düzenli ve Temiz Su Kabı Desteği",
+          health: "Kuru Mama + İBB Kısırlaştırma Takibi",
+          risk: "Orta Düzey (Kontrollü Mahalle Alanı)"
+        },
+        ev: {
+          lifespan: "15 – 18 Yıl",
+          water: "Kesintisiz Taze Su Erişimi",
+          health: "Tam Aşı Takvimi ve Dengeli Beslenme",
+          risk: "Minimum (Fileli Pencere Koruması)"
+        }
+      };
+
+      const envButtons = document.querySelectorAll("#envButtons .comp-btn");
+      const compLifespan = document.getElementById("compLifespan");
+      const compWater = document.getElementById("compWater");
+      const compHealth = document.getElementById("compHealth");
+      const compRisk = document.getElementById("compRisk");
+
+      envButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          envButtons.forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          const key = btn.getAttribute("data-env");
+          const selected = envData[key];
+          if (selected) {
+            compLifespan.textContent = selected.lifespan;
+            compWater.textContent = selected.water;
+            compHealth.textContent = selected.health;
+            compRisk.textContent = selected.risk;
+          }
+        });
+      });
+
+      // 4. DAĞITIM NOKTASI TABLOSUNDAN "BU NOKTAYI SEÇ" BUTONU
+      const pointButtons = document.querySelectorAll(".select-point-btn");
+      const distributionPointSelect = document.getElementById("distributionPoint");
+      const selectedPointBanner = document.getElementById("selectedPointBanner");
+
+      pointButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const pointName = btn.getAttribute("data-point");
+          if (distributionPointSelect) {
+            distributionPointSelect.value = pointName;
+          }
+          if (selectedPointBanner) {
+            selectedPointBanner.style.display = "block";
+            selectedPointBanner.textContent = "Seçilen Saha Bölgesi: " + pointName + " — Aşağıdaki formdan kaydınızı tamamlayabilirsiniz.";
+          }
+          document.getElementById("gonullu-formu").scrollIntoView({ behavior: "smooth" });
+        });
+      });
+
+      // 5. İSTANBUL BELEDİYE VETERİNER HİZMETLERİ FİLTRELEME
+      const vetFilterButtons = document.querySelectorAll("#vetFilterBar .filter-btn");
+      const vetCards = document.querySelectorAll("#vetCardsContainer .vet-card");
+
+      vetFilterButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          vetFilterButtons.forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          const filter = btn.getAttribute("data-filter");
+          vetCards.forEach(function (card) {
+            const cat = card.getAttribute("data-category");
+            if (filter === "all" || cat === filter) {
+              card.style.display = "flex";
+            } else {
+              card.style.display = "none";
+            }
+          });
+        });
+      });
+
+      // 6. 5 SORULUK SAHİPLENMEYE HAZIR MIYIM? TESTİ
+      const evalQuizBtn = document.getElementById("evalQuizBtn");
+      const resetQuizBtn = document.getElementById("resetQuizBtn");
+      const quizResultBox = document.getElementById("quizResultBox");
+
+      if (evalQuizBtn) {
+        evalQuizBtn.addEventListener("click", function () {
+          const q1 = document.querySelector('input[name="q1"]:checked');
+          const q2 = document.querySelector('input[name="q2"]:checked');
+          const q3 = document.querySelector('input[name="q3"]:checked');
+          const q4 = document.querySelector('input[name="q4"]:checked');
+          const q5 = document.querySelector('input[name="q5"]:checked');
+
+          if (!q1 || !q2 || !q3 || !q4 || !q5) {
+            quizResultBox.className = "quiz-result warn";
+            quizResultBox.innerHTML = "<strong>Eksik Yanıt:</strong> Değerlendirme yapabilmemiz için lütfen 5 sorunun tamamını işaretleyiniz.";
+            return;
+          }
+
+          const warnings = [];
+          if (q1.value === "no") warnings.push("Evdeki tüm bireylerin onayı olmadan sahiplenilen kediler tekrar terk edilme riski yaşar.");
+          if (q2.value === "no") warnings.push("Düzenli mama, kum ve veteriner giderleri için temel bütçe planlaması şarttır.");
+          if (q3.value === "no") warnings.push("Pencere ve balkon filesi olmadan yüksekten düşme vakaları kaçınılmaz olabilir.");
+          if (q4.value === "no") warnings.push("Kedi sahiplenmek 15–18 yıllık kesintisiz bir yaşam sorumluluğudur.");
+          if (q5.value === "yes") warnings.push("Aile bireylerinde alerji varsa sahiplenme öncesinde mutlaka doktor görüşü alınmalıdır.");
+
+          if (warnings.length === 0) {
+            quizResultBox.className = "quiz-result pass";
+            quizResultBox.innerHTML = "<strong>Tebrikler, Sorumlu Bir Yuva Olmaya Hazırsınız!</strong> Yanıtlarınız bir kedinin güvenli, sağlıklı ve ömürlük bir yuvaya kavuşması için tüm koşulları sağladığınızı gösteriyor.";
+          } else {
+            quizResultBox.className = "quiz-result warn";
+            quizResultBox.innerHTML = "<strong>Sahiplenmeden Önce Dikkat Etmeniz Gereken Noktalar:</strong><br>• " + warnings.join("<br>• ");
+          }
+        });
+      }
+
+      if (resetQuizBtn) {
+        resetQuizBtn.addEventListener("click", function () {
+          document.querySelectorAll('#sahiplendirme input[type="radio"]').forEach(function (r) {
+            r.checked = false;
+          });
+          quizResultBox.className = "quiz-result";
+          quizResultBox.innerHTML = "";
+        });
+      }
+
+      // 7. 10 SORULUK BİLGİ MERKEZİ (ARAMA + KATEGORİ FİLTRESİ + AKORDEON)
+      const faqItemsData = [
+        {
+          no: 1,
+          cat: "beslenme",
+          q: "Sokak kedilerine süt ve ekmek verilir mi?",
+          a: "Hayır. Yetişkin kedilerin sindirim sistemi inek sütündeki laktozu parçalayamaz; bu durum şiddetli ishale ve sıvı kaybına neden olur. Ekmek ise kediler için besin değeri taşımaz. Kedilere temiz su ve kuru mama verilmelidir."
+        },
+        {
+          no: 2,
+          cat: "beslenme",
+          q: "Su kaplarını nereye koymalıyız ve güneşten nasıl koruruz?",
+          a: "Su kapları doğrudan güneş görmeyen, duvar dibi veya ağaç gölgesi gibi kuytu ve yaya trafiğinin ezmediği noktalara yerleştirilmelidir. Gölgelik alan suyun ısınmasını ve hızla yosunlaşmasını önler."
+        },
+        {
+          no: 3,
+          cat: "beslenme",
+          q: "Kuru mama seçerken nelere dikkat etmeliyiz?",
+          a: "Düşük tuz oranına sahip, bayatlamamış ve nemlenmemiş kuru mamalar tercih edilmelidir. Özellikle yavru kediler için diş yapılarına uygun küçük taneli yavru kedi maması bırakılmalıdır."
+        },
+        {
+          no: 4,
+          cat: "saglik",
+          q: "İBB Vetbüs gezici veteriner klinikleri hangi hizmetleri verir?",
+          a: "İBB Vetbüs araçları İstanbul'un farklı ilçe meydanlarına giderek sokak hayvanlarına ücretsiz genel muayene, iç-dış parazit uygulaması, kuduz aşısı, yara pansumanı ve kısırlaştırma ön değerlendirmesi yapar."
+        },
+        {
+          no: 5,
+          cat: "saglik",
+          q: "Yaralı bir sokak kedisi gördüğümüzde nereyi aramalıyız?",
+          a: "7/24 ücretsiz hizmet veren İBB Beyaz Masa Alo 153 hattını arayarak konum bilgisi vermeniz yeterlidir. İBB veteriner ambulansları kediyi alarak Fatih Hayvan Hastanesi veya ilgili rehabilitasyon merkezine nakleder."
+        },
+        {
+          no: 6,
+          cat: "saglik",
+          q: "Kulağında küçük kesik/çentik olan sokak kedisi ne anlama gelir?",
+          a: "Sol veya sağ kulağının ucunda küçük bir V şeklinde çentik bulunan sokak kedileri, belediye veterinerleri tarafından kısırlaştırılmış ve kuduz aşısı yapılmış demektir. Bu işaret aynı kedinin tekrar ameliyata alınmasını önler."
+        },
+        {
+          no: 7,
+          cat: "saglik",
+          q: "Kış aylarında sokak kedileri için nasıl barınak hazırlanır?",
+          a: "Strafor köpük kutuların dışını su geçirmez koli bandıyla kaplayıp içine nem tutmayan polar veya yün kazak yerleştirerek rüzgar almayan kuytu köşelere sıcak kış yuvaları koyabilirsiniz."
+        },
+        {
+          no: 8,
+          cat: "hukuk",
+          q: "Apartman veya site önünde mama/su kabı koymak yasal mıdır?",
+          a: "5199 sayılı Hayvanları Koruma Kanunu kapsamında sokak hayvanlarının beslenmesi ve su verilmesi yasal güvence altındadır. Çevre kirliliği oluşturmadan, düzenli temizlenen kaplarla besleme yapılması engellenemez."
+        },
+        {
+          no: 9,
+          cat: "hukuk",
+          q: "Sokaktan sahiplenilen kedi evde kum kabına alışır mı?",
+          a: "Evet. Kediler içgüdüsel olarak toprak ve kum dokusunu eşelemeye yatkındır. Eve alınan bir sokak kedisine kum kabının yeri gösterildiğinde genellikle ilk günden itibaren tuvaletini kum kabına yapar."
+        },
+        {
+          no: 10,
+          cat: "hukuk",
+          q: "Araçların motor kısmına giren kedileri korumak için ne yapmalıyız?",
+          a: "Kediler soğuk havalarda ısınmak, sıcak havalarda ise saklanmak için park halindeki araçların motor bölmesine girebilir. Aracı çalıştırmadan önce kaputa hafifçe vurmak olası kazaları önler."
+        }
+      ];
+
+      let currentFaqCat = "all";
+      let currentFaqQuery = "";
+
+      const faqListContainer = document.getElementById("faqListContainer");
+      const faqSearchInput = document.getElementById("faqSearchInput");
+      const faqCatButtons = document.querySelectorAll("#faqCatButtons .filter-btn");
+
+      function renderFaqList() {
+        faqListContainer.innerHTML = "";
+        const filtered = faqItemsData.filter(function (item) {
+          const catMatch = currentFaqCat === "all" || item.cat === currentFaqCat;
+          const qLower = currentFaqQuery.toLowerCase();
+          const textMatch = item.q.toLowerCase().includes(qLower) || item.a.toLowerCase().includes(qLower);
+          return catMatch && textMatch;
+        });
+
+        if (filtered.length === 0) {
+          faqListContainer.innerHTML = '<div style="padding: 20px; border: 1px solid #dcd6cc; border-radius: 5px; text-align: center; color: #524e48;">Aramanızla eşleşen soru bulunamadı.</div>';
+          return;
+        }
+
+        filtered.forEach(function (item, idx) {
+          const wrapper = document.createElement("div");
+          wrapper.className = "faq-item" + (idx === 0 && currentFaqQuery === "" ? " open" : "");
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "faq-trigger";
+          btn.innerHTML = '<span>' + item.no + '. ' + item.q + '</span><span style="color: var(--primary); font-weight: 800;">+ / -</span>';
+
+          const ans = document.createElement("div");
+          ans.className = "faq-answer";
+          ans.textContent = item.a;
+
+          btn.addEventListener("click", function () {
+            wrapper.classList.toggle("open");
+          });
+
+          wrapper.appendChild(btn);
+          wrapper.appendChild(ans);
+          faqListContainer.appendChild(wrapper);
+        });
+      }
+
+      faqCatButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          faqCatButtons.forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          currentFaqCat = btn.getAttribute("data-faqcat");
+          renderFaqList();
+        });
+      });
+
+      if (faqSearchInput) {
+        faqSearchInput.addEventListener("input", function (e) {
+          currentFaqQuery = e.target.value.trim();
+          renderFaqList();
+        });
+      }
+
+      renderFaqList();
+
+      // 8. GÖNÜLLÜ DESTEK FORMU VE KATILIM BELGESİ OLUŞTURMA
+      const volunteerForm = document.getElementById("volunteerForm");
+      const volunteerFormCard = document.getElementById("volunteerFormCard");
+      const certificateBox = document.getElementById("certificateBox");
+      const formErrorText = document.getElementById("formErrorText");
+      const printCertBtn = document.getElementById("printCertBtn");
+      const newFormBtn = document.getElementById("newFormBtn");
+
+      if (volunteerForm) {
+        volunteerForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          const fullName = document.getElementById("fullName").value.trim();
+          const department = document.getElementById("department").value.trim();
+          const contributionType = document.getElementById("contributionType").value;
+          const distributionPoint = document.getElementById("distributionPoint").value;
+          const extraNote = document.getElementById("extraNote") ? document.getElementById("extraNote").value.trim() : "";
+
+          if (!fullName || !department) {
+            formErrorText.style.display = "block";
+            return;
+          }
+          formErrorText.style.display = "none";
+
+          // 4 gönüllü ve 40 nokta sayacını yeni katılımla güncelle
+          volunteers += 1;
+          targetPoints += perPersonCats;
+          if (contributionType === "El Yapımı Su Kabı") {
+            waterBowls += 1;
+          }
+          updateStatsDisplay();
+
+          // Katılım Belgesini Doldur
+          const today = new Date().toLocaleDateString("tr-TR");
+          const serialCode = "#IEU-PI-2026-00" + volunteers;
+          document.getElementById("certSerial").textContent = serialCode;
+          document.getElementById("certName").textContent = fullName;
+          document.getElementById("certDept").textContent = department;
+          document.getElementById("certType").textContent = contributionType;
+          document.getElementById("certPoint").textContent = distributionPoint;
+          document.getElementById("certDate").textContent = today;
+
+          // Otomatik Gmail Gönderim Bağlantısını Hazırla (Hedef: forceb43@gmail.com)
+          const recipientEmail = "forceb43@gmail.com";
+          const emailSubject = `Patili İstanbul Projesi - Gönüllü Katılım Bildirimi (${serialCode})`;
+          let emailBody = `Merhaba,\n\n` +
+            `İstanbul Esenyurt Üniversitesi "Patili İstanbul" Sosyal Sorumluluk Projesi kapsamında gönüllü katılım kaydımı oluşturdum. Katılım detaylarım aşağıda yer almaktadır:\n\n` +
+            `--------------------------------------------------\n` +
+            `GÖNÜLLÜ KATILIM DETAYLARI\n` +
+            `--------------------------------------------------\n` +
+            `• Belge Seri No     : ${serialCode}\n` +
+            `• Adı Soyadı        : ${fullName}\n` +
+            `• Fakülte / Bölüm   : ${department}\n` +
+            `• Destek Türü       : ${contributionType}\n` +
+            `• Seçilen Bölge     : ${distributionPoint}\n` +
+            `• Düzenlenme Tarihi : ${today}\n`;
+
+          if (extraNote) {
+            emailBody += `• Ek Not / Mesaj    : ${extraNote}\n`;
+          }
+
+          emailBody += `--------------------------------------------------\n\n` +
+            `Saha koordinasyonu ve süreç hakkında bilgilendirmenizi rica ederim.\n\n` +
+            `Saygılarımla,\n${fullName}`;
+
+          const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(recipientEmail)}&su=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
+
+          const sendEmailBtn = document.getElementById("sendEmailBtn");
+          if (sendEmailBtn) {
+            sendEmailBtn.href = gmailComposeUrl;
+          }
+
+          volunteerFormCard.style.display = "none";
+          certificateBox.style.display = "block";
+        });
+      }
+
+      if (printCertBtn) {
+        printCertBtn.addEventListener("click", function () {
+          window.print();
+        });
+      }
+
+      if (newFormBtn) {
+        newFormBtn.addEventListener("click", function () {
+          volunteerForm.reset();
+          if (selectedPointBanner) {
+            selectedPointBanner.style.display = "none";
+          }
+          certificateBox.style.display = "none";
+          volunteerFormCard.style.display = "block";
+        });
+      }
+
+    });
+  </script>
+</body>
+</html>
